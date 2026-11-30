@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Яша Фридман — разработчик</title>
+<meta name="description" content="Личный сайт Яши Фридмана: TiradA anon, сайт записи к Эмили, Игры 4 в 1. Кармиэль, Израиль.">
+<link rel="icon" href="assets/tirada-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Caveat:wght@600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#111112;
+    --lime:#D2FF00;
+    --olive:#2D3126;
+    --paper:#F4F3F1;
+    --sage:#7F8177;
+    --line:rgba(244,243,241,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    background:var(--black);
+    color:var(--paper);
+    font-family:'Onest',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+  .label{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--sage);font-weight:600;
+  }
+  .label b{color:var(--lime);font-weight:600}
+
+  /* ---------- шапка ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 20px;
+    background:linear-gradient(180deg,rgba(17,17,18,.92),rgba(17,17,18,0));
+  }
+  .logo{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;
+    letter-spacing:.04em;text-decoration:none;text-transform:uppercase;
+  }
+  .logo span{color:var(--lime)}
+  .menu-btn{
+    min-height:44px;padding:10px 22px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:rgba(17,17,18,.6);color:var(--paper);
+    font-family:'Onest',sans-serif;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    transition:border-color .2s,color .2s,transform .15s;
+  }
+  .menu-btn:hover,.menu-btn:active{border-color:var(--lime);color:var(--lime)}
+  .menu-btn:active{transform:scale(.96)}
+
+  /* полноэкранное меню */
+  .menu{
+    position:fixed;inset:0;z-index:60;background:var(--black);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:90px 20px 40px;
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+  }
+  .menu.open{opacity:1;visibility:visible}
+  .menu a.nav{
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(38px,9vw,72px);line-height:1.12;text-decoration:none;
+    padding:6px 0;border-bottom:1px solid var(--line);
+    transition:color .2s,padding-left .2s;
+  }
+  .menu a.nav:hover,.menu a.nav:active{color:var(--lime);padding-left:12px}
+  .menu a.nav em{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;color:var(--lime);font-weight:500}
+  .menu .menu-close{position:absolute;top:16px;right:20px}
+  .menu .menu-foot{margin-top:34px;color:var(--sage);font-size:14px}
+
+  /* ---------- герой ---------- */
+  .hero{padding:130px 0 70px;position:relative}
+  .hero h1{
+    font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:clamp(88px,23vw,250px);line-height:.92;letter-spacing:.005em;
+  }
+  .hero h1 .surname{
+    display:block;
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:600;
+    text-transform:none;color:var(--lime);
+    font-size:clamp(56px,14.5vw,155px);line-height:1.02;margin-top:6px;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1fr;gap:34px;margin-top:38px;align-items:start;
+  }
+  .hero-photo{position:relative;max-width:430px}
+  .hero-photo img{
+    width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;
+    border-radius:48% 52% 55% 45% / 42% 44% 56% 58%;
+    border:2px solid var(--lime);
+  }
+  .hero-note{
+    position:absolute;top:-24px;right:-6px;transform:rotate(6deg);
+    font-family:'Caveat',cursive;font-size:30px;font-weight:700;color:var(--lime);
+  }
+  .hero-lead{font-size:clamp(19px,2.6vw,24px);line-height:1.45;max-width:34ch}
+  .hero-lead strong{color:var(--lime);font-weight:600}
+  .socials{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:26px}
+  .socials a{
+    font-weight:600;text-decoration:none;padding:6px 2px;min-height:44px;
+    display:inline-flex;align-items:center;
+    background-image:linear-gradient(var(--lime),var(--lime));
+    background-size:100% 2px;background-position:0 100%;background-repeat:no-repeat;
+    transition:color .2s,background-size .25s;
+  }
+  .socials a:hover,.socials a:active{color:var(--lime)}
+
+  /* ---------- манифест ---------- */
+  .manifesto{padding:64px 0;border-top:1px solid var(--line)}
+  .manifesto p{
+    font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;
+    font-size:clamp(27px,5.4vw,52px);line-height:1.18;max-width:22ch;
+  }
+  .manifesto p em{
+    font-family:'Playfair Display',serif;font-style:italic;text-transform:none;
+    color:var(--lime);font-weight:600;
+  }
+
+  /* ---------- лента TiradA ---------- */
+  .strip-sec{padding:64px 0 10px;border-top:1px solid var(--line)}
+  .strip-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+  .strip-head h2,.sec h2{
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(34px,6.5vw,58px);line-height:1.05;margin-top:10px;
+  }
+  .strip-head h2 em,.sec h2 em{
+    font-family:'Playfair Display',serif;font-style:italic;text-transform:none;
+    color:var(--lime);font-weight:600;
+  }
+  .strip-hint{color:var(--sage);font-size:14px}
+  .strip{
+    display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:26px 20px 18px;margin:0 -20px;
+    scrollbar-width:none;
+  }
+  .strip::-webkit-scrollbar{display:none}
+  .shot{
+    flex:0 0 min(240px,68vw);scroll-snap-align:start;
+    background:var(--olive);border-radius:20px;padding:14px;
+  }
+  .shot .num{
+    font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.18em;color:var(--lime);
+  }
+  .shot img{
+    width:100%;height:320px;object-fit:cover;object-position:top center;
+    border-radius:12px;margin:10px 0 12px;background:#000;
+  }
+  .shot h3{font-size:17px;font-weight:600;line-height:1.3}
+  .shot p{color:#c9cbc2;font-size:14px;margin-top:5px;line-height:1.45}
+  .strip-progress{
+    height:4px;border-radius:99px;background:var(--olive);overflow:hidden;margin:2px 0 8px;
+  }
+  .strip-progress i{
+    display:block;height:100%;width:12%;background:var(--lime);border-radius:99px;
+    transition:width .15s linear;
+  }
+
+  /* ---------- сплит-карточки ---------- */
+  .split{display:grid;grid-template-columns:1fr;gap:16px;padding:56px 0 6px}
+  .split-card{
+    display:block;text-decoration:none;border:1px solid var(--line);border-radius:22px;
+    padding:28px 24px;background:linear-gradient(160deg,rgba(45,49,38,.55),rgba(17,17,18,0) 65%);
+    transition:border-color .2s,transform .15s;
+  }
+  .split-card:hover,.split-card:active{border-color:var(--lime)}
+  .split-card:active{transform:scale(.99)}
+  .split-card h3{
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(28px,5vw,40px);margin:10px 0 8px;
+  }
+  .split-card h3 em{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;color:var(--lime)}
+  .split-card p{color:#c9cbc2;max-width:44ch}
+  .split-card .go{color:var(--lime);font-weight:600;display:inline-block;margin-top:16px}
+
+  /* ---------- секции и проекты ---------- */
+  .sec{padding:64px 0;border-top:1px solid var(--line);margin-top:56px}
+  .proj{
+    display:grid;grid-template-columns:1fr;gap:20px;
+    padding:30px 0;border-bottom:1px solid var(--line);align-items:center;
+  }
+  .proj:last-child{border-bottom:none}
+  .proj img.thumb{
+    width:100%;height:230px;object-fit:cover;object-position:top center;
+    border-radius:16px;background:#000;
+  }
+  .proj img.thumb.contain{object-fit:contain;background:var(--olive);padding:18px}
+  .proj .kind{color:var(--sage);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .proj h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(26px,4.6vw,38px);text-transform:uppercase;margin:8px 0}
+  .proj h3 em{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;color:var(--lime)}
+  .proj p{color:#c9cbc2;max-width:56ch}
+  .proj .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .btn{
+    display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;
+    border:1px solid var(--lime);color:var(--lime);text-decoration:none;font-weight:600;font-size:15px;
+    transition:background .2s,color .2s,transform .15s;
+  }
+  .btn:hover,.btn:active{background:var(--lime);color:var(--black)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{border-color:var(--line);color:var(--paper)}
+  .btn.ghost:hover,.btn.ghost:active{border-color:var(--lime);color:var(--lime);background:transparent}
+
+  /* ---------- команда ---------- */
+  .team-row{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:18px 4px;border-bottom:1px solid var(--line);min-height:44px;
+  }
+  .team-row:last-child{border-bottom:none}
+  .team-row .who{font-family:'Oswald',sans-serif;font-size:21px;font-weight:600;text-transform:uppercase}
+  .team-row .role{color:var(--sage);font-size:14px;display:block;font-family:'Onest',sans-serif;text-transform:none;font-weight:400}
+  .team-row a{color:var(--lime);text-decoration:none;font-weight:600;white-space:nowrap}
+  .team-row a:active{text-decoration:underline}
+
+  /* ---------- обо мне ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
+  .about-photo img{
+    width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;object-position:top center;
+    border-radius:22px;
+  }
+  .facts{list-style:none}
+  .facts li{
+    padding:15px 0;border-bottom:1px solid var(--line);font-size:18px;
+    display:flex;gap:14px;align-items:baseline;
+  }
+  .facts li:last-child{border-bottom:none}
+  .facts li::before{content:'';flex:0 0 9px;height:9px;border-radius:50%;background:var(--lime);transform:translateY(-1px)}
+  .facts b{color:var(--lime);font-weight:600}
+
+  /* ---------- соцполоса и футер ---------- */
+  .soc-strip{display:flex;flex-wrap:wrap;gap:10px 30px;padding:40px 0;border-top:1px solid var(--line);margin-top:56px}
+  .soc-strip a{
+    font-family:'Oswald',sans-serif;font-size:clamp(22px,4.5vw,34px);font-weight:600;
+    text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;
+    transition:color .2s;
+  }
+  .soc-strip a:hover,.soc-strip a:active{color:var(--lime)}
+  footer{padding:30px 0 46px}
+  .slogan{
+    font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:clamp(40px,9.5vw,104px);line-height:1.02;
+  }
+  .slogan em{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;color:var(--lime);font-weight:600}
+  .foot-small{color:var(--sage);font-size:14px;margin-top:26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* появление при скролле — работает и на телефоне, без мыши */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .rv.on{opacity:1;transform:none}
+
+  @media (min-width:760px){
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}
+    .split{grid-template-columns:1fr 1fr}
+    .proj{grid-template-columns:300px 1fr;gap:34px}
+    .about-grid{grid-template-columns:400px 1fr;gap:48px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">Яша<span>.</span></a>
+  <button class="menu-btn" id="menuOpen" aria-haspopup="true" aria-controls="menu">Меню</button>
+</header>
+
+<nav class="menu" id="menu" aria-label="Меню сайта">
+  <button class="menu-btn menu-close" id="menuClose">Закрыть</button>
+  <a class="nav" href="#tirada">TiradA <em>anon</em></a>
+  <a class="nav" href="#projects">Мои <em>проекты</em></a>
+  <a class="nav" href="#team">Команда</a>
+  <a class="nav" href="#about">Обо <em>мне</em></a>
+  <a class="nav" href="#contacts">Контакты</a>
+  <div class="menu-foot">Кармиэль · Израиль · город не спит</div>
+</nav>
+
+<main id="top">
+
+  <!-- герой -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="label rv">Разработчик · Кармиэль, Израиль</p>
+      <h1 class="rv">Яша<span class="surname">Фридман</span></h1>
+      <div class="hero-grid">
+        <div class="rv">
+          <p class="hero-lead">Собираю приложения и сайты, которыми пользуются настоящие люди. Главный проект — <strong>TiradA anon</strong>: город, который оживает ночью, и твои люди на карте.</p>
+          <div class="socials">
+            <a href="https://t.me/black_prince_18" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://www.instagram.com/black_prince_1.8" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@black_prince_1.8" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://github.com/Yashafr123" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="hero-photo rv">
+          <span class="hero-note">привет, это я!</span>
+          <img src="assets/yasha-hero.jpg" alt="Яша крупным планом">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- манифест -->
+  <section class="manifesto">
+    <div class="wrap">
+      <p class="rv">Код — это не строчки. Это город, который <em>не спит</em>, и люди, которые в нём встречаются.</p>
+    </div>
+  </section>
+
+  <!-- лента TiradA -->
+  <section class="strip-sec" id="tirada">
+    <div class="wrap">
+      <div class="strip-head rv">
+        <div>
+          <p class="label">Главный проект · <b>TiradA anon</b></p>
+          <h2>Город <em>на ладони</em></h2>
+        </div>
+        <p class="strip-hint">Листай вбок →</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="strip" id="strip">
+        <article class="shot">
+          <span class="num">01</span>
+          <img src="assets/shot-map.jpg" alt="Карта TiradA с местами" loading="lazy">
+          <h3>Радар движа</h3>
+          <p>Места на карте пульсируют по тому, насколько там сейчас живо.</p>
+        </article>
+        <article class="shot">
+          <span class="num">02</span>
+          <img src="assets/shot-deal.jpg" alt="Экран «Я в деле»" loading="lazy">
+          <h3>Я в деле</h3>
+          <p>Один тап — и видно, кто из друзей свободен прямо сейчас.</p>
+        </article>
+        <article class="shot">
+          <span class="num">03</span>
+          <img src="assets/shot-avatar.jpg" alt="Выбор аватара призрака" loading="lazy">
+          <h3>Аватар призрака</h3>
+          <p>Свой знак призрака из набора иконок или фото из галереи.</p>
+        </article>
+        <article class="shot">
+          <span class="num">04</span>
+          <img src="assets/shot-profile.jpg" alt="Профиль призрака" loading="lazy">
+          <h3>Ты — призрак</h3>
+          <p>Без настоящего имени. Уровень, XP и серия дней — в профиле.</p>
+        </article>
+        <article class="shot">
+          <span class="num">05</span>
+          <img src="assets/shot-route.jpg" alt="Маршрут на вечер" loading="lazy">
+          <h3>Маршрут на вечер</h3>
+          <p>Цепочка мест по реальным улицам — пешком, автобусом или на машине.</p>
+        </article>
+        <article class="shot">
+          <span class="num">06</span>
+          <img src="assets/shot-tasks.jpg" alt="Задания дня и квест недели" loading="lazy">
+          <h3>Задания и квесты</h3>
+          <p>Каждый день — новое задание, каждую неделю — квест города.</p>
+        </article>
+        <article class="shot">
+          <span class="num">07</span>
+          <img src="assets/shot-awards.jpg" alt="Награды и бейджи" loading="lazy">
+          <h3>Награды</h3>
+          <p>12 бейджей: от «Первой ночи» до «Легенды» на 1500 XP.</p>
+        </article>
+      </div>
+      <div class="strip-progress" aria-hidden="true"><i id="stripBar"></i></div>
+      <p class="label" style="margin-top:14px">5 212 мест · 87 городов · Израиль</p>
+    </div>
+  </section>
+
+  <!-- сплит-карточки -->
+  <div class="wrap">
+    <div class="split">
+      <a class="split-card rv" href="#project-tirada">
+        <p class="label">Приложение</p>
+        <h3>На <em>карте</em></h3>
+        <p>TiradA anon — живые места, друзья-призраки и маршруты на вечер. Нативное приложение на Flutter.</p>
+        <span class="go">Смотреть проект →</span>
+      </a>
+      <a class="split-card rv" href="#project-emily">
+        <p class="label">Сайты</p>
+        <h3>За <em>кодом</em></h3>
+        <p>Рабочие сайты для людей: запись на маникюр для Эмили и «Игры 4 в 1» — с базой, аккаунтами и рекордами.</p>
+        <span class="go">Смотреть проекты →</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- проекты -->
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <p class="label rv">Избранное</p>
+      <h2 class="rv">Мои <em>проекты</em></h2>
+
+      <article class="proj rv" id="project-tirada">
+        <img class="thumb contain" src="assets/tirada-logo.png" alt="Логотип TiradA anon" loading="lazy">
+        <div>
+          <p class="kind">Приложение · Flutter · Supabase</p>
+          <h3>TiradA <em>anon</em></h3>
+          <p>Анонимная карта ночного города: 5 212 мест в 87 городах Израиля, друзья-призраки на карте, кнопка «Я в деле», маршруты на вечер, задания, квесты и фото-чек-ины. Версия 2.0.34, впереди закрытый тест в Google Play.</p>
+          <div class="links">
+            <a class="btn" href="https://github.com/Yashafr123/tirada-anon/releases/download/app-latest/TiradA-flutter.apk">Скачать APK</a>
+            <a class="btn ghost" href="https://github.com/Yashafr123/tirada-anon" target="_blank" rel="noopener">Код на GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj rv" id="project-emily">
+        <img class="thumb" src="https://emily-booking.vercel.app/assets/hero.webp" alt="Сайт записи к Эмили" loading="lazy">
+        <div>
+          <p class="kind">Сайт · запись онлайн · Vercel + Neon</p>
+          <h3>Запись к <em>Эмили</em></h3>
+          <p>Система записи для мастера маникюра из Кармиэля. Клиент выбирает услугу и свободное время, запись подтверждается письмом, двойная запись на одно время невозможна. Работает в проде, записи идут настоящие.</p>
+          <div class="links">
+            <a class="btn" href="https://emily-booking.vercel.app" target="_blank" rel="noopener">Открыть сайт</a>
+            <a class="btn ghost" href="https://github.com/Yashafr123/emily-booking" target="_blank" rel="noopener">Код на GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj rv" id="project-igry">
+        <img class="thumb" src="assets/games-bg.jpg" alt="Игры 4 в 1" loading="lazy">
+        <div>
+          <p class="kind">Сайт · мини-игры · три языка</p>
+          <h3>Игры <em>4 в 1</em></h3>
+          <p>Начиналось с четырёх игр, а теперь их восемь: память, реакция, анаграммы, математика, викторина, иврит и другие. Аккаунты игроков, рекорды, друзья и ежедневные заходы — всё на русском, иврите и английском.</p>
+          <div class="links">
+            <a class="btn" href="https://igry-4-v-1-prydmn71-bots-projects.vercel.app" target="_blank" rel="noopener">Играть</a>
+            <a class="btn ghost" href="https://github.com/Yashafr123/igry-4-v-1" target="_blank" rel="noopener">Код на GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- команда -->
+  <section class="sec" id="team">
+    <div class="wrap">
+      <p class="label rv">TiradA anon</p>
+      <h2 class="rv">Кто <em>делает</em></h2>
+      <div class="rv" style="margin-top:16px">
+        <div class="team-row">
+          <span class="who">Яша<span class="role">главный создатель</span></span>
+          <a href="https://t.me/black_prince_18" target="_blank" rel="noopener">@black_prince_18</a>
+        </div>
+        <div class="team-row">
+          <span class="who">Вард<span class="role">создатель</span></span>
+          <a href="https://t.me/WardDeveloper" target="_blank" rel="noopener">@WardDeveloper</a>
+        </div>
+        <div class="team-row">
+          <span class="who">Сева<span class="role">создатель</span></span>
+          <a href="https://t.me/Severarin" target="_blank" rel="noopener">@Severarin</a>
+        </div>
+        <div class="team-row">
+          <span class="who">Стрелов<span class="role">создатель</span></span>
+          <a href="https://t.me/AltFnDel" target="_blank" rel="noopener">@AltFnDel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- обо мне -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <p class="label rv">Пара слов</p>
+      <h2 class="rv">Обо <em>мне</em></h2>
+      <div class="about-grid" style="margin-top:26px">
+        <div class="about-photo rv">
+          <img src="assets/yasha-about.jpg" alt="Яша" loading="lazy">
+        </div>
+        <ul class="facts rv">
+          <li>Учу <b>9 языков программирования</b> — от веба до железа</li>
+          <li>Высшее образование по математике — <b>12 ехидот</b></li>
+          <li>Учусь на <b>электрика-программиста</b> в Kinneret College</li>
+          <li>Собираю TiradA anon — приложение про ночной город и своих людей</li>
+          <li>Дальше по плану — <b>механика</b> и <b>разработка ИИ</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- соцсети -->
+  <div class="wrap" id="contacts">
+    <div class="soc-strip rv">
+      <a href="https://t.me/black_prince_18" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.instagram.com/black_prince_1.8" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@black_prince_1.8" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://github.com/Yashafr123" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="slogan">Город не спит.<br><em>И я тоже.</em></p>
+    <div class="foot-small">
+      <span>© 2026 Яша Фридман</span>
+      <span>Кармиэль · Израиль</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+  // Меню: открыть, закрыть, Esc
+  var menu = document.getElementById('menu');
+  var openBtn = document.getElementById('menuOpen');
+  var closeBtn = document.getElementById('menuClose');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) closeBtn.focus(); else openBtn.focus();
+  }
+  openBtn.addEventListener('click', function(){ setMenu(true); });
+  closeBtn.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
+  });
+  menu.querySelectorAll('a.nav').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+
+  // Появление блоков при прокрутке — видно и на телефоне
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // Лаймовая полоска прогресса у ленты скриншотов
+  var strip = document.getElementById('strip');
+  var bar = document.getElementById('stripBar');
+  function updBar(){
+    var max = strip.scrollWidth - strip.clientWidth;
+    var p = max > 0 ? strip.scrollLeft / max : 0;
+    bar.style.width = (12 + p * 88) + '%';
+  }
+  strip.addEventListener('scroll', updBar, { passive: true });
+  updBar();
+
+  // Плавная прокрутка и анимации — только если библиотеки загрузились
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp: 0.1 });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero h1', { y: 60, opacity: 0, duration: 1, ease: 'power3.out' });
+  }
+</script>
+</body>
+</html>
